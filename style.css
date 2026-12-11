@@ -360,14 +360,15 @@ ul, ol { list-style: none; }
 .subscribe button:hover { filter: brightness(.95); }
 
 .ad {
-  display: grid; place-items: center;
-  height: 250px;
-  background: repeating-linear-gradient(45deg, #eceef1, #eceef1 10px, #f4f5f7 10px, #f4f5f7 20px);
-  color: #999;
-  font-size: 14px;
+  display: block;
   border-radius: var(--radius);
+  overflow: hidden;
 }
-
+.ad img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 /* ===== 頁尾 ===== */
 .site-footer {
   background: var(--primary-dark);
