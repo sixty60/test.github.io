@@ -1,185 +1,191 @@
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  #app { font-family: var(--font-sans); padding: 2rem 1.5rem; min-height: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .screen { width: 100%; max-width: 540px; display: none; flex-direction: column; align-items: center; }
-  .screen.active { display: flex; }
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>系大報有毒｜系週刊</title>
+  <meta name="description" content="全台夜市攤商導入行動支付與線上預訂後，部分店家營收出現回升，但也面臨手續費與人力壓力。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-  .home-badge { font-size: 12px; letter-spacing: 0.08em; color: var(--color-text-tertiary); text-transform: uppercase; margin-bottom: 1rem; }
-  .home-title { font-size: 26px; font-weight: 500; color: var(--color-text-primary); text-align: center; margin-bottom: 0.4rem; }
-  .home-sub { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 2rem; }
-  .home-divider { width: 40px; height: 1px; background: var(--color-border-secondary); margin: 0 auto 2rem; }
-
-  .progress-bar-wrap { width: 100%; height: 3px; background: var(--color-border-tertiary); border-radius: 99px; margin-bottom: 1.75rem; }
-  .progress-bar-fill { height: 3px; background: var(--color-text-primary); border-radius: 99px; transition: width 0.4s ease; }
-  .q-label { font-size: 12px; color: var(--color-text-tertiary); margin-bottom: 0.6rem; letter-spacing: 0.06em; }
-  .q-text { font-size: 16px; font-weight: 500; color: var(--color-text-primary); line-height: 1.65; margin-bottom: 1.5rem; width: 100%; }
-  .choices { display: flex; flex-direction: column; gap: 8px; width: 100%; }
-  .choice-btn {
-    background: var(--color-background-primary);
-    border: 0.5px solid var(--color-border-tertiary);
-    border-radius: var(--border-radius-md);
-    padding: 12px 16px;
-    font-size: 14px;
-    color: var(--color-text-primary);
-    cursor: pointer;
-    text-align: left;
-    display: flex; align-items: center; gap: 12px;
-    transition: border-color 0.15s, background 0.15s;
-  }
-  .choice-btn:hover { background: var(--color-background-secondary); border-color: var(--color-border-secondary); }
-  .choice-key {
-    width: 26px; height: 26px; min-width: 26px;
-    border-radius: 6px;
-    background: var(--color-background-secondary);
-    border: 0.5px solid var(--color-border-tertiary);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 500; color: var(--color-text-secondary);
-  }
-
-  .primary-btn {
-    background: var(--color-text-primary);
-    color: var(--color-background-primary);
-    border: none;
-    border-radius: var(--border-radius-md);
-    padding: 11px 36px;
-    font-size: 15px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: opacity 0.15s;
-  }
-  .primary-btn:hover { opacity: 0.85; }
-  .ghost-btn {
-    background: transparent;
-    border: 0.5px solid var(--color-border-secondary);
-    border-radius: var(--border-radius-md);
-    padding: 10px 32px;
-    font-size: 14px;
-    color: var(--color-text-primary);
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .ghost-btn:hover { background: var(--color-background-secondary); }
-
-  .fail-icon { font-size: 52px; margin-bottom: 1rem; }
-  .fail-title { font-size: 32px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.5rem; }
-  .fail-msg { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 2rem; }
-
-  .success-icon { font-size: 48px; margin-bottom: 1rem; }
-  .success-card {
-    background: var(--color-background-secondary);
-    border: 0.5px solid var(--color-border-tertiary);
-    border-radius: var(--border-radius-lg);
-    padding: 1.25rem 1.5rem;
-    width: 100%;
-    margin-bottom: 1.75rem;
-    text-align: center;
-  }
-  .success-card p { font-size: 15px; color: var(--color-text-primary); line-height: 1.75; }
-  .score-row { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.75rem; }
-  .score-item { text-align: center; }
-  .score-num { font-size: 28px; font-weight: 500; color: var(--color-text-primary); }
-  .score-lbl { font-size: 12px; color: var(--color-text-tertiary); margin-top: 2px; }
-</style>
-
-<div id="app">
-  <div class="screen active" id="home">
-    <p class="home-badge">[妄下定論]</p>
-    <p class="home-title">ugds小測驗(^^)</p>
-    <div class="home-divider"></div>
-    <button class="primary-btn" onclick="startQuiz()">開始測驗</button>
-  </div>
-
-  <div class="screen" id="quiz">
-    <div class="progress-bar-wrap" style="width:100%">
-      <div class="progress-bar-fill" id="pbar" style="width:0%"></div>
+  <!-- 頂部細條 -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span class="topbar__date">2026年12月11日 星期五</span>
+      <div class="topbar__links">
+        <a href="#">訂閱電子報</a>
+        <a href="#">登入／註冊</a>
+      </div>
     </div>
-    <p class="q-label" id="q-label">QUESTION 1 / 3</p>
-    <p class="q-text" id="q-text"></p>
-    <div class="choices" id="choices"></div>
   </div>
 
-  <div class="screen" id="fail">
-    <div class="fail-icon">✕</div>
-    <p class="fail-title">失敗</p>
-    <p class="fail-msg">答錯了，回去再試一次吧！</p>
-    <button class="primary-btn" onclick="goHome()">返回首頁</button>
-  </div>
-
-  <div class="screen" id="success">
-    <div class="success-icon">:D </div>
-    <div class="score-row">
-      <div class="score-item"><div class="score-num">100</div><div class="score-lbl">分數</div></div>
-      <div class="score-item"><div class="score-num">3/3</div><div class="score-lbl">答對題數</div></div>
+  <!-- 網站標頭 -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#" class="logo" aria-label="系週刊首頁">
+        <span class="logo__mark">系</span>
+        <span class="logo__text">系週刊</span>
+      </a>
+      <form class="search" role="search">
+        <input type="search" placeholder="搜尋新聞、關鍵字" aria-label="搜尋">
+        <button type="submit">搜尋</button>
+      </form>
     </div>
-    <div class="success-card">
-      <p>好消息！我在《妄下定論》design by ugds 小測驗中拿到了100分的好成績，你也來試試看吧😜🫵❗️</p>
+    <nav class="main-nav" aria-label="主選單">
+      <div class="container">
+        <ul>
+          <li><a href="#">首頁</a></li>
+          <li><a href="#" class="is-active">財經</a></li>
+          <li><a href="#">政治</a></li>
+          <li><a href="#">社會</a></li>
+          <li><a href="#">國際</a></li>
+          <li><a href="#">生活</a></li>
+          <li><a href="#">娛樂</a></li>
+          <li><a href="#">科技</a></li>
+          <li><a href="#">人物</a></li>
+          <li><a href="#">影音</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container layout">
+
+    <!-- 文章主體 -->
+    <article class="article">
+
+      <nav class="breadcrumb" aria-label="麵包屑">
+        <a href="#">首頁</a><span>›</span>
+        <a href="#">財經</a><span>›</span>
+        <span>內文</span>
+      </nav>
+
+      <span class="article__tag">設計focus</span>
+      <h1 class="article__title">驚！期末系大報有毒 &nbsp; 專家提醒這五件事不要做</h1>
+      <p class="article__subtitle">設計系期末系大會於本週四（12/10）順利落幕，不料今天下午驚傳系大會報有毒，民眾紛紛在群組尋求真相。</p>
+
+      <div class="article__meta">
+        <div class="meta__author">
+          <span class="avatar" aria-hidden="true">系</span>
+          <div>
+            <strong>文／系噱惠</strong>
+            <time datetime="2026-12-11T09:30:00+08:00">2026.12.11 09:30</time>
+          </div>
+        </div>
+        <div class="share" aria-label="分享">
+          <a href="#" class="share__btn share__btn--fb">分享</a>
+          <a href="#" class="share__btn share__btn--line">LINE</a>
+          <a href="#" class="share__btn share__btn--copy">複製連結</a>
+        </div>
+      </div>
+
+      <figure class="article__hero">
+       <img class="hero-img" src="images/post-07.jpg" alt="有毒訊息">
+        <figcaption>系學會會長在群組回覆，澄清系大報有毒事件（系學會長示意圖）</figcaption>
+      </figure>
+
+      <div class="article__body">
+        <p class="lead">近日，關於「系大會報含有毒物質」之相關消息於校園內引發討論。</p>
+
+        <p>據悉，今（11）日大一繪畫課程中，老師（如有誤植敬請見諒）曾提及系大會報可能存在材料安全疑慮，消息一出，令不少持有系大會報的同學感到惶恐不安。經本報緊急調查與查證後發現，該則相關新聞實為 2013 年之歷史事件，與本次系大會報所使用之材料並無直接關聯。目前本報使用的印刷材料均為無毒材質，並未發現相關安全疑慮。
+        <h2>會長提醒，不要吃手收</h2>
+        <p>設計系商三的李Ｏ榛同學表示，參加系大會的時候不知道會出現這種情況：「要是提前知道有這種情況，我就不會一邊看系大報一邊吃免費便當。」一旁的芳同學也表示贊同，雖然免費便當吸引力十足，但有毒物質還是讓同學憂心忡忡。</p>
+
+
+        <h2>紙材的選用應更加謹慎</h2>
+        <p>在做了一整天的系小誌後，林Ｏ杉同學即使得知系大報有毒的消息，還是嘆口氣準備回去洗衣服。辛苦的林Ｏ杉在大一就天天出現在大三工作室，大家都想叫他一聲學長，他也提醒大家，就算系大報有毒，也還是可以購買系小誌和投稿聯合系刊。</p>
+
+        <ul class="points">
+          <li><strong>投稿：</strong>《聯合系刊 DDP》 投稿熱烈進行中</li>
+          <li><strong>購買：</strong>系小誌一本只要 20 元，下週一開放購買。</li>
+          <li><strong>觀察：</strong>閱讀系大報後身體出現不適症狀，應儘速送醫。</li>
+        </ul>
+
+        <h2>專家：關鍵在於「參加系大會」</h2>
+        <p>長期研究零售業的專家分析，只要多參加幾次系大會，就可以產生抗體。鼓勵設計系同學也要記得來參加下學期的系大會，才能有效防備系大報的毒性。
+        </p>
+
+        <p>隨著期末到來，系大報有毒這件事情或許能成為同學不繳交期末作業的藉口，在憂愁中增添一分色彩。</p>
+      </div>
+
+      <!-- 標籤 -->
+      <div class="tags">
+        <span>相關關鍵字：</span>
+        <a href="#">系小 zine</a>
+        <a href="#">聯合系刊</a>
+        <a href="#">金歌杯</a>
+      </div>
+
+      <!-- 延伸閱讀 -->
+      <section class="related">
+        <h3 class="section-title">延伸閱讀</h3>
+        <ul class="related__list">
+          <li>
+            <a href="forms.gle/5SMeGrY8yiBUKXsW6">
+              <div class="thumb thumb--a"></div>
+              <span>耳的三次方講座大受好評，歡迎投稿聯合系刊。</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://forms.gle/814voiedMQcNr4Nz6">
+              <div class="thumb thumb--a"></div>
+              <span>金歌盃報名熱烈進行中，歡迎同學踴躍報名。</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://forms.gle/bRbRUN26dDukA6ra6">
+              <div class="thumb thumb--c"></div>
+              <span>系小誌預購進行中，一本只要 20 元。</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </article>
+
+    <!-- 側欄 -->
+    <aside class="sidebar">
+      <section class="widget">
+        <h3 class="section-title">熱門新聞</h3>
+        <ol class="ranking">
+          <li><a href="#">跨年煙火交通管制一次看，捷運加開班次</a></li>
+          <li><a href="#">春節連假車票開搶日期出爐，這幾點要注意</a></li>
+          <li><a href="#">基本工資調整拍板，雇主與勞方各有意見</a></li>
+          <li><a href="#">冬季寒流來襲，氣象署：週末低溫上看 8 度</a></li>
+          <li><a href="#">超商新品大戰開打，聯名商品搶先看</a></li>
+          <li><a href="#">年終獎金怎麼算？專家教你看懂計算方式</a></li>
+        </ol>
+      </section>
+
+      <section class="widget widget--sub">
+        <h3 class="section-title">訂閱電子報</h3>
+        <p>每天早晨精選重點新聞，直送你的信箱。</p>
+        <form class="subscribe">
+          <input type="email" placeholder="輸入 Email" aria-label="電子郵件">
+          <button type="submit">立即訂閱</button>
+        </form>
+      </section>
+
+      <div class="ad" aria-label="廣告">廣告版位 300 × 250</div>
+    </aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="logo__mark">視</span>
+        <strong>新視界週刊</strong>
+      </div>
+      <ul class="footer__links">
+        <li><a href="#">關於我們</a></li>
+        <li><a href="#">廣告合作</a></li>
+        <li><a href="#">隱私權政策</a></li>
+        <li><a href="#">聯絡我們</a></li>
+      </ul>
+      <p class="footer__copy">© 2026 系週刊 版權所有。本頁內容皆為示範用虛構資料。</p>
     </div>
-    <button class="ghost-btn" onclick="goHome()">再玩一次</button>
-  </div>
-</div>
+  </footer>
 
-<script>
-const questions = [
-  {
-    text: "請問 ugds 在設計系期初系大會 114-1 中，使用下列何者印刷方式？",
-    choices: [["A","雙面黑白列印"],["B","四色數位印刷"],["C","六色噴墨印刷"],["D","孔版印刷"]],
-    answer: 2
-  },
-  {
-    text: "請問 ugds 在設計系期末系大會（提案）中，提出設計系中的什麼問題？",
-    choices: [["A","系費繳納"],["B","過度設計"],["C","人手不足"],["D","組員消失"]],
-    answer: 1
-  },
-  {
-    text: "下列何者並非《妄下定論》中的章節？",
-    choices: [["A","自顧自地看"],["B","自顧自地寫"],["C","自顧自地說"],["D","自顧自地做"]],
-    answer: 1
-  }
-];
-
-let current = 0;
-
-function show(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-}
-
-function startQuiz() {
-  current = 0;
-  renderQuestion();
-  show('quiz');
-}
-
-function renderQuestion() {
-  const q = questions[current];
-  const pct = (current / questions.length) * 100;
-  document.getElementById('pbar').style.width = pct + '%';
-  document.getElementById('q-label').textContent = `QUESTION ${current + 1} / ${questions.length}`;
-  document.getElementById('q-text').textContent = q.text;
-  const container = document.getElementById('choices');
-  container.innerHTML = '';
-  q.choices.forEach(([key, label], i) => {
-    const btn = document.createElement('button');
-    btn.className = 'choice-btn';
-    btn.innerHTML = `<span class="choice-key">${key}</span><span>${label}</span>`;
-    btn.onclick = () => answer(i);
-    container.appendChild(btn);
-  });
-}
-
-function answer(idx) {
-  if (idx === questions[current].answer) {
-    current++;
-    if (current >= questions.length) {
-      document.getElementById('pbar').style.width = '100%';
-      setTimeout(() => show('success'), 200);
-    } else {
-      renderQuestion();
-    }
-  } else {
-    show('fail');
-  }
-}
-
-function goHome() { show('home'); }
-</script>
+</body>
+</html>
