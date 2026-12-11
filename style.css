@@ -298,9 +298,24 @@ ul, ol { list-style: none; }
   border-radius: var(--radius);
   margin-bottom: 8px;
 }
-.thumb--a { background: linear-gradient(135deg, #0b3a5b, #3a7ca5); }
-.thumb--b { background: linear-gradient(135deg, #f5b301, #e8743b); }
-.thumb--c { background: linear-gradient(135deg, #2b6e5a, #8bc7a8); }
+.thumb--a { 
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius); }
+.thumb--b { 
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius); }
+.thumb--c { 
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius); }
 
 /* ===== 側欄 ===== */
 .sidebar { display: flex; flex-direction: column; gap: 20px; }
@@ -369,6 +384,7 @@ ul, ol { list-style: none; }
   width: 100%;
   height: auto;
 }
+
 /* ===== 頁尾 ===== */
 .site-footer {
   background: var(--primary-dark);
