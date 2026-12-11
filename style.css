@@ -391,7 +391,7 @@ ul, ol { list-style: none; }
   .ad { grid-column: 1 / -1; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 600px) {
   .topbar__date { display: none; }
   .site-header__inner { flex-direction: column; align-items: stretch; }
   .search input { flex: 1; width: auto; }
