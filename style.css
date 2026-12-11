@@ -303,19 +303,22 @@ ul, ol { list-style: none; }
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: var(--radius); }
+  border-radius: var(--radius);
+  margin-bottom: 8px;}
 .thumb--b { 
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: var(--radius); }
+  border-radius: var(--radius);
+  margin-bottom: 8px; }
 .thumb--c { 
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: var(--radius); }
+  border-radius: var(--radius);
+  margin-bottom: 8px;}
 
 /* ===== 側欄 ===== */
 .sidebar { display: flex; flex-direction: column; gap: 20px; }
